@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Geospatial Dashboard</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-draw/dist/leaflet.draw.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- ================= LEFT CONTROL PANEL ================= -->
+<div id="controls">
+
+    <h3>Basemap</h3>
+    <select id="basemapSelect" onchange="changeBasemap(this.value)">
+        <option value="osm" selected>OpenStreetMap</option>
+        <option value="cartoLight">Carto Light</option>
+        <option value="cartoDark">Carto Dark</option>
+        <option value="esriLight">ESRI Light Gray</option>
+    </select>
+
+    <h3>Vector Layers</h3>
+    <button onclick="clipLayer('Airport')"> Airport</button>
+    <button onclick="clipLayer('Mines')"> Mines</button>
+    <button onclick="clipLayer('Railway_merged')"> Railway</button>
+    <button onclick="clipLayer('Indian_River')"> River</button>
+    <button onclick="clipLayer('Heritage_Sites')"> Heritage Sites</button>
+    <button onclick="clipLayer('Petroleum_Product')"> Petroleum Product</button>
+    <button onclick="clipLayer('Natural_Gas_Pipeline')"> Gas Pipeline</button>
+
+    <h3>Raster Layers</h3>
+    <button onclick="loadFIRMS()">Active Fires (Last 7 Days)</button>
+    
+
+    <div class="opacity-box">
+    <label id="opacityLabel">Opacity: 80%</label>
+    <input type="range" id="opacitySlider"
+           min="0" max="100" value="80"
+           oninput="updateOpacity(this.value)">
+</div>
+
+
+</div>
+
+<!-- ================= MAP ================= -->
+<div id="map"></div>
+
+<!-- ================= LULC LEGEND (BOTTOM RIGHT) ================= -->
+
+
+
+<!-- ================= FOREST CHANGE LEGEND ================= -->
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw/dist/leaflet.draw.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
